@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import AddTaskButton from "@/components/tasks/AddTaskButton";
 import TaskBrowser from "@/components/tasks/TaskBrowser";
 import { listTasks } from "@/lib/api/tasks";
 import { requireAccessToken } from "@/lib/auth/session";
@@ -35,17 +35,12 @@ export default async function TasksPage({ searchParams }: TasksPageProps) {
           <h1 className="text-2xl font-bold text-slate-900">{titles[filter]}</h1>
           <p className="text-sm text-slate-500">Use the filters in the sidebar to narrow the list.</p>
         </div>
-        <Link
-          href="/tasks/create"
-          className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700"
-        >
-          + Add task
-        </Link>
+        <AddTaskButton />
       </div>
 
       <TaskBrowser
         tasks={visibleTasks}
-        emptyMessage={filter === "all" ? "No tasks yet. Create your first task." : "No tasks in this list."}
+        emptyMessage={filter === "all" ? "No tasks yet. Click + Add task to create your first one." : "No tasks in this list."}
       />
     </div>
   );

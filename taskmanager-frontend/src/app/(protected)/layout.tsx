@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
 import Sidebar from "@/components/layout/Sidebar";
+import TaskDialogProvider from "@/components/tasks/TaskDialogProvider";
 import LoadingSpinner from "@/components/ui/LoadingSpinner";
 import { fetchCurrentUser } from "@/lib/api/auth";
 import { listTasks } from "@/lib/api/tasks";
@@ -34,13 +35,15 @@ async function AuthenticatedShell({ children }: { children: ReactNode }) {
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col md:flex-row">
-      <DecorBlobs />
-      <Sidebar username={user.username} counts={counts} />
-      <main className="relative min-w-0 flex-1 px-4 py-4 sm:px-8 sm:py-8">
-        <div className="mx-auto max-w-5xl">{children}</div>
-      </main>
-    </div>
+    <TaskDialogProvider>
+      <div className="relative flex min-h-screen flex-col md:flex-row">
+        <DecorBlobs />
+        <Sidebar username={user.username} counts={counts} />
+        <main className="relative min-w-0 flex-1 px-4 py-4 sm:px-8 sm:py-8">
+          <div className="mx-auto max-w-5xl">{children}</div>
+        </main>
+      </div>
+    </TaskDialogProvider>
   );
 }
 

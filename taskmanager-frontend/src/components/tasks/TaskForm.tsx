@@ -10,7 +10,9 @@ import { validateTask, type FieldErrors } from "@/lib/validation";
 import type { Task, TaskStatus } from "@/types/task";
 
 interface TaskFormProps {
-  task?: Task;
+  task?: Task; // If provided, the form edits this task
+  onSuccess?: () => void; // Used by the popup: close it and refresh the data
+  onCancel?: () => void; // Used by the popup: close it without saving
 }
 
 type FormValues = {
@@ -20,7 +22,7 @@ type FormValues = {
   due_date: string;
 };
 
-export default function TaskForm({ task }: TaskFormProps) {
+export default function TaskForm({ task, onSuccess, onCancel }: TaskFormProps) {
   const router = useRouter();
   const [values, setValues] = useState<FormValues>({
     title: task?.title ?? "",
@@ -62,11 +64,17 @@ export default function TaskForm({ task }: TaskFormProps) {
       if (task) {
         await updateTaskRequest(task.id, payload);
         router.push(`/tasks/${task.id}`);
+        router.refresh();
       } else {
         await createTaskRequest(payload);
-        router.push("/tasks");
+        if (onSuccess) {
+          // Popup mode: the parent closes the form and refreshes the data
+          onSuccess();
+        } else {
+          router.push("/tasks");
+          router.refresh();
+        }
       }
-      router.refresh();
     } catch (error) {
       setServerError(error instanceof Error ? error.message : "Could not save the task.");
       setIsSubmitting(false);
@@ -74,7 +82,7 @@ export default function TaskForm({ task }: TaskFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-5 rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+    <form onSubmit={handleSubmit} noValidate className="space-y-5">
       <FormField label="Title" name="title" error={errors.title}>
         <input
           id="title"
@@ -82,6 +90,8 @@ export default function TaskForm({ task }: TaskFormProps) {
           value={values.title}
           onChange={handleChange}
           maxLength={200}
+          autoFocus
+          placeholder="What do you need to do?"
           className={inputClass}
         />
       </FormField>
@@ -93,6 +103,7 @@ export default function TaskForm({ task }: TaskFormProps) {
           rows={4}
           value={values.description}
           onChange={handleChange}
+          placeholder="Add some details (optional)"
           className={inputClass}
         />
       </FormField>
@@ -119,20 +130,31 @@ export default function TaskForm({ task }: TaskFormProps) {
 
       {serverError && <ErrorMessage message={serverError} />}
 
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3 pt-2">
         <button
           type="submit"
           disabled={isSubmitting}
-          className="rounded-md bg-indigo-600 px-5 py-2 font-medium text-white hover:bg-indigo-700 disabled:opacity-60"
+          className="rounded-2xl bg-indigo-600 px-6 py-2.5 font-bold text-white disabled:opacity-60"
         >
           {isSubmitting ? "Saving..." : task ? "Save changes" : "Create task"}
         </button>
-        <Link
-          href={task ? `/tasks/${task.id}` : "/tasks"}
-          className="rounded-md px-4 py-2 text-slate-600 hover:bg-slate-100"
-        >
-          Cancel
-        </Link>
+
+        {onCancel ? (
+          <button
+            type="button"
+            onClick={onCancel}
+            className="rounded-2xl px-4 py-2.5 font-semibold text-slate-600 hover:bg-violet-50"
+          >
+            Cancel
+          </button>
+        ) : (
+          <Link
+            href={task ? `/tasks/${task.id}` : "/tasks"}
+            className="rounded-2xl px-4 py-2.5 font-semibold text-slate-600 hover:bg-violet-50"
+          >
+            Cancel
+          </Link>
+        )}
       </div>
     </form>
   );

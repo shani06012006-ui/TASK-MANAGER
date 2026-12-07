@@ -29,6 +29,10 @@ export async function sendJson<T = unknown>(
 
   const data = await response.json().catch(() => null);
 
+  if (response.status === 404 && data === null) {
+    throw new Error(`API route not found: ${url}. Check the file path under src/app/api.`);
+  }
+
   if (!response.ok) {
     throw new Error(getErrorMessage(data, `Request failed (${response.status}).`));
   }

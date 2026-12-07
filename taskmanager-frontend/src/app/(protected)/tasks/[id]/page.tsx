@@ -6,17 +6,14 @@ import TaskStatusToggle from "@/components/tasks/TaskStatusToggle";
 import { loadTaskForPage } from "@/lib/api/tasks";
 import { formatDate } from "@/lib/format";
 
+// A fixed title. Fetching the task here would block the page (Cache Components rule).
+export const metadata: Metadata = {
+  title: "Task details",
+  robots: { index: false },
+};
+
 interface TaskDetailPageProps {
   params: Promise<{ id: string }>;
-}
-
-export async function generateMetadata({ params }: TaskDetailPageProps): Promise<Metadata> {
-  const { id } = await params;
-  const task = await loadTaskForPage(id);
-  return {
-    title: task.title,
-    robots: { index: false },
-  };
 }
 
 export default async function TaskDetailPage({ params }: TaskDetailPageProps) {
@@ -25,13 +22,13 @@ export default async function TaskDetailPage({ params }: TaskDetailPageProps) {
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
-      <Link href="/tasks" className="text-sm text-indigo-600 hover:underline">
+      <Link href="/tasks" className="text-sm font-semibold text-violet-700 hover:underline">
         &larr; Back to tasks
       </Link>
 
-      <div className="space-y-4 rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+      <div className="space-y-4 rounded-3xl border-2 border-white bg-white p-6 shadow-[0_6px_0_0_#ddd6fe]">
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <h1 className="break-words text-2xl font-bold">{task.title}</h1>
+          <h1 className="break-words text-2xl font-bold text-slate-900">{task.title}</h1>
           <StatusBadge status={task.status} />
         </div>
 
@@ -39,12 +36,12 @@ export default async function TaskDetailPage({ params }: TaskDetailPageProps) {
 
         <dl className="grid gap-3 text-sm sm:grid-cols-2">
           <div>
-            <dt className="text-slate-500">Created</dt>
-            <dd>{formatDate(task.created_at)}</dd>
+            <dt className="font-medium text-slate-500">Created</dt>
+            <dd className="text-slate-800">{formatDate(task.created_at)}</dd>
           </div>
           <div>
-            <dt className="text-slate-500">Due date</dt>
-            <dd>{task.due_date ? formatDate(task.due_date) : "Not set"}</dd>
+            <dt className="font-medium text-slate-500">Due date</dt>
+            <dd className="text-slate-800">{task.due_date ? formatDate(task.due_date) : "Not set"}</dd>
           </div>
         </dl>
 
@@ -52,7 +49,7 @@ export default async function TaskDetailPage({ params }: TaskDetailPageProps) {
           <TaskStatusToggle task={task} />
           <Link
             href={`/tasks/${task.id}/edit`}
-            className="rounded-md border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-100"
+            className="rounded-2xl border-2 border-violet-100 bg-white px-4 py-2 text-sm font-semibold text-violet-700 shadow-[0_3px_0_0_#ede9fe] hover:bg-violet-50"
           >
             Edit
           </Link>

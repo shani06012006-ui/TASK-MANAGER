@@ -9,7 +9,6 @@ import { formatDate } from "@/lib/format";
 // A fixed title. Fetching the task here would block the page (Cache Components rule).
 export const metadata: Metadata = {
   title: "Task details",
-  robots: { index: false },
 };
 
 interface TaskDetailPageProps {

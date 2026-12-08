@@ -4,7 +4,8 @@ import AuthForm from "@/components/auth/AuthForm";
 
 export const metadata: Metadata = {
   title: "Log in",
-  description: "Log in to manage your tasks.",
+  description: "Log in to your Task Manager account to view and manage your tasks.",
+  alternates: { canonical: "/login" },
 };
 
 export default function LoginPage() {

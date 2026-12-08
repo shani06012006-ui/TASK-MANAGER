@@ -8,7 +8,6 @@ interface EditTaskPageProps {
 
 export const metadata: Metadata = {
   title: "Edit task",
-  robots: { index: false },
 };
 
 export default async function EditTaskPage({ params }: EditTaskPageProps) {

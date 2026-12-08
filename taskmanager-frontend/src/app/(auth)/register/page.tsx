@@ -4,7 +4,8 @@ import AuthForm from "@/components/auth/AuthForm";
 
 export const metadata: Metadata = {
   title: "Create account",
-  description: "Create an account to start managing your tasks.",
+  description: "Create a free Task Manager account to start organizing your tasks.",
+  alternates: { canonical: "/register" },
 };
 
 export default function RegisterPage() {

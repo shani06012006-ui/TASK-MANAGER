@@ -8,7 +8,6 @@ import { requireAccessToken } from "@/lib/auth/session";
 export const metadata: Metadata = {
   title: "Dashboard",
   description: "An overview of your tasks.",
-  robots: { index: false },
 };
 
 export default async function DashboardPage() {

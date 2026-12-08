@@ -3,7 +3,6 @@ import TaskForm from "@/components/tasks/TaskForm";
 
 export const metadata: Metadata = {
   title: "New task",
-  robots: { index: false },
 };
 
 export default function CreateTaskPage() {

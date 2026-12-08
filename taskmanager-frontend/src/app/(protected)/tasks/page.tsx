@@ -7,7 +7,6 @@ import { requireAccessToken } from "@/lib/auth/session";
 export const metadata: Metadata = {
   title: "My tasks",
   description: "View, search, and manage your tasks.",
-  robots: { index: false },
 };
 
 const titles = {
